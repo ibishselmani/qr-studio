@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>QR Studio — free QR code generator</title>
-<meta name="description" content="Make beautiful QR codes for links, WiFi, contacts, WhatsApp, email, events and more. Free, offline, no sign-up.">
+<meta name="description" content="Make beautiful QR codes for links, WiFi, contacts, WhatsApp, Instagram, menus, events and more. Free, offline, no sign-up. English, Shqip, Deutsch.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23141318'/%3E%3Cpath d='M6 6h5v5H6zM13 6h5v5h-5zM6 13h5v5H6zM14 14h2v2h-2zM16 16h2v2h-2z' fill='%23d8b878'/%3E%3C/svg%3E">
 <style>
 :root{
   --bg:#f5f3ee; --card:#ffffff; --card2:#faf9f6; --text:#16151a; --muted:#6d6a73; --line:#e6e2da; --line2:#d6d1c6;
-  --accent:#a9824a; --accent-bg:#f6efe2; --ink:#16151a; --on-ink:#ffffff; --danger:#b3261e;
+  --accent:#a9824a; --accent-bg:#f6efe2; --ink:#16151a; --on-ink:#ffffff; --danger:#b3261e; --good:#1d8a5f; --good-bg:#e7f5ee; --bad-bg:#fbeceb;
   --radius:16px; --shadow:0 1px 2px rgba(20,18,14,.04),0 12px 32px -12px rgba(20,18,14,.12);
   --font:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
   --display:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
 }
 [data-theme="dark"]{
   --bg:#0e0e11; --card:#17171c; --card2:#1d1d23; --text:#efece6; --muted:#9a96a0; --line:#2a2a31; --line2:#3a3a43;
-  --accent:#d8b878; --accent-bg:#2a2418; --ink:#efece6; --on-ink:#141318; --danger:#f2867e;
+  --accent:#d8b878; --accent-bg:#2a2418; --ink:#efece6; --on-ink:#141318; --danger:#f2867e; --good:#5fd3a0; --good-bg:#14291f; --bad-bg:#2e1716;
   --shadow:0 1px 2px rgba(0,0,0,.3),0 16px 40px -16px rgba(0,0,0,.6);
 }
 *{box-sizing:border-box}
@@ -24,30 +24,32 @@ html,body{margin:0}
 body{background:var(--bg);color:var(--text);font:15px/1.5 var(--font);-webkit-font-smoothing:antialiased;transition:background .25s,color .25s}
 button,input,select,textarea{font:inherit;color:inherit}
 svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.wrap{max-width:1180px;margin:0 auto;padding:28px 24px 60px}
-header{display:flex;align-items:center;gap:14px;margin-bottom:28px}
-.mark{width:40px;height:40px;border-radius:12px;background:var(--ink);display:grid;place-items:center}
+.wrap{max-width:1200px;margin:0 auto;padding:28px 24px 60px}
+header{display:flex;align-items:center;gap:12px;margin-bottom:28px}
+.mark{width:40px;height:40px;border-radius:12px;background:var(--ink);display:grid;place-items:center;flex:none}
 .mark svg{width:22px;height:22px}
 .brand h1{font:600 20px/1.1 var(--display);margin:0;letter-spacing:-.01em}
 .brand p{margin:2px 0 0;color:var(--muted);font-size:13px}
 .spacer{flex:1}
 .pill{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--muted);font-size:13px}
-.icon-btn{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;cursor:pointer;transition:border-color .2s}
+.icon-btn{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;cursor:pointer;transition:border-color .2s;flex:none}
 .icon-btn:hover{border-color:var(--line2)}
+.lang{height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:0 10px;cursor:pointer;font-weight:500}
 .grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:22px;align-items:start}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px}
 .step{display:flex;align-items:center;gap:10px;margin:0 0 14px;font:600 14px var(--display);letter-spacing:.01em}
 .step b{width:24px;height:24px;border-radius:50%;background:var(--accent-bg);color:var(--accent);display:grid;place-items:center;font-size:12px}
 .section+.section{margin-top:26px;padding-top:24px;border-top:1px solid var(--line)}
-.types{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
-.type{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 4px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card2);cursor:pointer;font-size:12.5px;color:var(--muted);transition:all .18s}
+.types{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.type{display:flex;flex-direction:column;align-items:center;gap:6px;padding:13px 2px 11px;border-radius:12px;border:1px solid var(--line);background:var(--card2);cursor:pointer;font-size:12px;color:var(--muted);transition:all .18s;min-width:0}
+.type span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 2px}
 .type:hover{border-color:var(--line2);color:var(--text);transform:translateY(-1px)}
 .type.on{background:var(--ink);border-color:var(--ink);color:var(--on-ink)}
 .type svg.i{width:22px;height:22px}
 .fields{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px}
 .field{display:flex;flex-direction:column;gap:6px;grid-column:span 2}
 .field.half{grid-column:span 1}
-.field label{font-size:12.5px;color:var(--muted)}
+.field label,.flabel{font-size:12.5px;color:var(--muted)}
 .input{width:100%;height:44px;padding:0 14px;border-radius:11px;border:1px solid var(--line);background:var(--card2);outline:none;transition:border-color .2s,box-shadow .2s}
 textarea.input{height:110px;padding:12px 14px;resize:vertical}
 .input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-bg)}
@@ -56,36 +58,38 @@ textarea.input{height:110px;padding:12px 14px;resize:vertical}
 .row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .row+.row{margin-top:16px}
 .row>.lbl{width:96px;font-size:12.5px;color:var(--muted)}
+.swatches{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .swatch{width:30px;height:30px;border-radius:50%;border:2px solid var(--card);box-shadow:0 0 0 1px var(--line2);cursor:pointer;padding:0;transition:transform .15s}
 .swatch:hover{transform:scale(1.08)}
 .swatch.on{box-shadow:0 0 0 2px var(--accent)}
-.color{position:relative;width:30px;height:30px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 1px var(--line2);cursor:pointer;background:conic-gradient(#e44,#ec4,#4c6,#4ae,#86e,#e4a,#e44)}
+.color{position:relative;width:30px;height:30px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 1px var(--line2);cursor:pointer;background:conic-gradient(#e44,#ec4,#4c6,#4ae,#86e,#e4a,#e44);flex:none}
 .color input{position:absolute;inset:-8px;width:46px;height:46px;opacity:0;cursor:pointer}
-.seg{display:inline-flex;padding:3px;border-radius:11px;background:var(--card2);border:1px solid var(--line)}
-.seg button{border:0;background:transparent;padding:7px 13px;border-radius:8px;cursor:pointer;font-size:13px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.seg{display:inline-flex;flex-wrap:wrap;padding:3px;border-radius:11px;background:var(--card2);border:1px solid var(--line)}
+.seg button{border:0;background:transparent;padding:7px 12px;border-radius:8px;cursor:pointer;font-size:13px;color:var(--muted)}
 .seg button.on{background:var(--card);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.12)}
-.seg svg{width:16px;height:16px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:500;font-size:14px;transition:all .18s}
 .btn:hover{border-color:var(--line2);background:var(--card2)}
 .btn.primary{background:var(--ink);color:var(--on-ink);border-color:var(--ink)}
 .btn.primary:hover{opacity:.9}
+.btn:disabled{opacity:.6;cursor:wait}
 .btn.small{height:34px;padding:0 12px;font-size:13px;border-radius:10px}
 .btn svg.i{width:18px;height:18px}
 .logo-prev{width:34px;height:34px;border-radius:8px;border:1px solid var(--line);object-fit:contain;background:#fff}
 .preview{position:sticky;top:20px}
-.stage{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:26px;display:grid;place-items:center;min-height:340px;
+.stage{border:1px solid var(--line);border-radius:14px;padding:26px;display:grid;place-items:center;min-height:340px;
   background-image:linear-gradient(45deg,var(--line) 25%,transparent 25%),linear-gradient(-45deg,var(--line) 25%,transparent 25%),linear-gradient(45deg,transparent 75%,var(--line) 75%),linear-gradient(-45deg,transparent 75%,var(--line) 75%);
   background-size:16px 16px;background-position:0 0,0 8px,8px -8px,-8px 0;background-color:var(--card2)}
 .stage.solid{background-image:none}
-#qr{width:100%;max-width:300px;filter:drop-shadow(0 10px 24px rgba(0,0,0,.10));transition:opacity .2s}
-#qr svg{display:block;width:100%;height:auto}
+#qr{width:100%;max-width:300px;filter:drop-shadow(0 10px 24px rgba(0,0,0,.10))}
+#qr svg{display:block;width:100%;height:auto;max-height:420px}
 .empty{color:var(--muted);text-align:center;font-size:14px;padding:40px 10px}
 .empty svg.i{width:40px;height:40px;stroke-width:1.2;margin-bottom:8px;opacity:.6}
 .meta{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:14px 0 4px;font-size:12px;color:var(--muted)}
 .meta span{padding:3px 10px;border-radius:999px;background:var(--card2);border:1px solid var(--line)}
 .err{color:var(--danger);font-size:13px;text-align:center;margin-top:8px;min-height:1em}
 .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
-.actions .wide{grid-column:span 2}
+.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.tools .btn{height:auto;min-height:44px;padding:8px 6px;flex-direction:column;gap:3px;font-size:12.5px;text-align:center;line-height:1.2}
 .size-row{display:flex;align-items:center;justify-content:space-between;margin-top:14px;font-size:13px;color:var(--muted)}
 .size-row select{height:34px;border-radius:10px;border:1px solid var(--line);background:var(--card2);padding:0 10px}
 .hist-head{display:flex;align-items:center;justify-content:space-between;margin:22px 0 10px}
@@ -101,50 +105,75 @@ textarea.input{height:110px;padding:12px 14px;resize:vertical}
 .hdel{border:0;background:transparent;color:var(--muted);cursor:pointer;padding:6px;border-radius:8px}
 .hdel:hover{color:var(--danger);background:var(--card)}
 .hist-empty{color:var(--muted);font-size:13px;padding:10px 2px}
-.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--ink);color:var(--on-ink);padding:11px 18px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:all .25s;box-shadow:var(--shadow)}
+dialog{border:1px solid var(--line);border-radius:20px;padding:0;background:var(--card);color:var(--text);width:min(560px,94vw);box-shadow:0 30px 80px -20px rgba(0,0,0,.45)}
+dialog::backdrop{background:rgba(12,12,16,.5);backdrop-filter:blur(3px)}
+.dhead{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;border-bottom:1px solid var(--line)}
+.dhead h2{margin:0;font:600 17px var(--display)}
+.dbody{padding:20px 22px 22px;display:flex;flex-direction:column;gap:16px}
+.dbody h3{margin:0;font:600 14px var(--display)}
+.dbody p,.dbody small{margin:0;color:var(--muted);font-size:13px}
+.result{border-radius:14px;padding:14px 16px;border:1px solid var(--line);background:var(--card2);display:flex;flex-direction:column;gap:8px;font-size:14px}
+.result.good{background:var(--good-bg);border-color:transparent}
+.result.bad{background:var(--bad-bg);border-color:transparent}
+.rhead{display:flex;align-items:center;gap:10px;font-weight:600}
+.result.good .rhead{color:var(--good)} .result.bad .rhead{color:var(--danger)}
+.rhead svg.i{width:24px;height:24px}
+.rlabel{font-size:12.5px;color:var(--muted)}
+.result pre{margin:0;padding:10px 12px;border-radius:10px;background:var(--card);font:12.5px/1.5 Consolas,monospace;white-space:pre-wrap;word-break:break-all;max-height:160px;overflow:auto}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px}
+video{width:100%;border-radius:12px;background:#000}
+.camres{font-size:14px;word-break:break-all;min-height:1.2em}
+#bulkText{height:150px;font:13px/1.5 Consolas,monospace}
+.hint{font-size:12.5px;color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--ink);color:var(--on-ink);padding:11px 18px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:all .25s;box-shadow:var(--shadow);z-index:10}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 footer{margin-top:34px;text-align:center;color:var(--muted);font-size:12.5px}
-@media (max-width:920px){.grid{grid-template-columns:1fr}.preview{position:static}}
-@media (max-width:560px){.wrap{padding:18px 14px 40px}.types{grid-template-columns:repeat(4,1fr)}.card{padding:18px}.fields{grid-template-columns:1fr}.field.half{grid-column:span 2}.row>.lbl{width:100%}.pill{display:none}}
+footer a{color:inherit}
+.pill{white-space:nowrap}
+@media (max-width:980px){.grid{grid-template-columns:1fr}.preview{position:static}.pill{display:none}}
+@media (max-width:620px){.wrap{padding:18px 14px 40px}.types{grid-template-columns:repeat(4,1fr)}.card{padding:18px}.fields{grid-template-columns:1fr}.field.half{grid-column:span 2}.row>.lbl{width:100%}.pill{display:none}.brand p{display:none}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
     <div class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4z" fill="none" stroke="#d8b878" stroke-width="2"/><path d="M14 14h3v3h-3zM17 17h3v3h-3z" fill="#d8b878"/></svg></div>
-    <div class="brand"><h1>QR Studio</h1><p>Beautiful QR codes for everything</p></div>
+    <div class="brand"><h1>QR Studio</h1><p data-i18n="tagline"></p></div>
     <div class="spacer"></div>
-    <span class="pill"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>Free · offline · no sign-up</span>
-    <button class="icon-btn" id="themeBtn" aria-label="Switch light or dark mode"></button>
+    <span class="pill"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><span data-i18n="pill"></span></span>
+    <select class="lang" id="langSel" data-i18n-aria="language"><option value="en">EN</option><option value="sq">SQ</option><option value="de">DE</option></select>
+    <button class="icon-btn" id="themeBtn" data-i18n-aria="theme"></button>
   </header>
 
   <div class="grid">
     <main class="card">
       <div class="section">
-        <div class="step"><b>1</b>What is it for?</div>
+        <div class="step"><b>1</b><span data-i18n="s1"></span></div>
         <div class="types" id="types"></div>
       </div>
       <div class="section">
-        <div class="step"><b>2</b><span id="contentTitle">Content</span></div>
+        <div class="step"><b>2</b><span id="contentTitle"></span></div>
         <div class="fields" id="fields"></div>
       </div>
       <div class="section">
-        <div class="step"><b>3</b>Style</div>
-        <div class="row"><span class="lbl">Color</span><div class="row" id="fgSwatches" style="gap:10px"></div></div>
-        <div class="row"><span class="lbl">Background</span><div class="row" id="bgSwatches" style="gap:10px"></div>
-          <label class="check"><input type="checkbox" id="transparent"> Transparent</label></div>
-        <div class="row"><span class="lbl">Dots</span><div class="seg" id="dotsSeg"></div></div>
-        <div class="row"><span class="lbl">Corners</span><div class="seg" id="eyesSeg"></div>
-          <label class="check" title="Give the three corner squares their own color"><span class="color" style="width:24px;height:24px"><input type="color" id="eyeColor" aria-label="Corner color"></span> Corner color</label>
-          <button class="btn small" id="eyeReset" style="display:none">Same as dots</button></div>
-        <div class="row"><span class="lbl">Logo</span>
+        <div class="step"><b>3</b><span data-i18n="s3"></span></div>
+        <div class="row"><span class="lbl" data-i18n="color"></span><div class="swatches" id="fgSwatches"></div></div>
+        <div class="row"><span class="lbl" data-i18n="gradient"></span><div class="seg" id="gradSeg"></div></div>
+        <div class="row" id="fg2Row"><span class="lbl" data-i18n="color2"></span><div class="swatches" id="fg2Swatches"></div></div>
+        <div class="row"><span class="lbl" data-i18n="bg"></span><div class="swatches" id="bgSwatches"></div>
+          <label class="check"><input type="checkbox" id="transparent"> <span data-i18n="transparent"></span></label></div>
+        <div class="row"><span class="lbl" data-i18n="dots"></span><div class="seg" id="dotsSeg"></div></div>
+        <div class="row"><span class="lbl" data-i18n="corners"></span><div class="seg" id="eyesSeg"></div>
+          <label class="check"><span class="color" style="width:24px;height:24px"><input type="color" id="eyeColor" data-i18n-aria="eyecolor"></span> <span data-i18n="eyecolor"></span></label>
+          <button type="button" class="btn small" id="eyeReset" style="display:none" data-i18n="samecolor"></button></div>
+        <div class="row"><span class="lbl" data-i18n="logo"></span>
           <img id="logoPrev" class="logo-prev" alt="" style="display:none">
-          <label class="btn small" style="cursor:pointer"><svg class="i" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg><span id="logoLabel">Add logo</span><input type="file" id="logoFile" accept="image/*" hidden></label>
-          <button class="btn small" id="logoRemove" style="display:none">Remove</button></div>
-        <div class="row"><span class="lbl">Frame</span>
-          <label class="check"><input type="checkbox" id="frame"> Show label</label>
-          <input class="input" id="frameText" maxlength="24" placeholder="SCAN ME" style="width:180px;height:36px" disabled></div>
-        <div class="row"><span class="lbl">Strength</span><div class="seg" id="eclSeg"></div>
+          <label class="btn small" style="cursor:pointer"><svg class="i" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg><span id="logoLabel"></span><input type="file" id="logoFile" accept="image/*" hidden></label>
+          <button type="button" class="btn small" id="logoRemove" style="display:none" data-i18n="remove"></button></div>
+        <div class="row"><span class="lbl" data-i18n="frame"></span><div class="seg" id="frameSeg"></div>
+          <input class="input" id="frameText" maxlength="24" data-i18n-ph="frame_ph" style="width:180px;height:36px"></div>
+        <div class="row"><span class="lbl" data-i18n="strength"></span><div class="seg" id="eclSeg"></div>
           <small id="eclNote" style="color:var(--muted)"></small></div>
       </div>
     </main>
@@ -155,475 +184,73 @@ footer{margin-top:34px;text-align:center;color:var(--muted);font-size:12.5px}
         <div class="meta" id="meta"></div>
         <div class="err" id="err" role="alert"></div>
         <div class="actions">
-          <button class="btn primary" id="dlPng"><svg class="i" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>PNG</button>
-          <button class="btn" id="dlSvg"><svg class="i" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>SVG</button>
-          <button class="btn" id="copyBtn"><svg class="i" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>Copy</button>
-          <button class="btn" id="saveBtn"><svg class="i" viewBox="0 0 24 24"><path d="M6 4h12v16l-6-4-6 4z"/></svg>Save</button>
+          <button type="button" class="btn primary" id="dlPng"><svg class="i" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>PNG</button>
+          <button type="button" class="btn" id="dlSvg"><svg class="i" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>SVG</button>
+          <button type="button" class="btn" id="copyBtn"><svg class="i" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span data-i18n="copy"></span></button>
+          <button type="button" class="btn" id="saveBtn"><svg class="i" viewBox="0 0 24 24"><path d="M6 4h12v16l-6-4-6 4z"/></svg><span data-i18n="save"></span></button>
         </div>
-        <div class="size-row"><span>PNG size</span>
-          <select id="pngSize"><option value="512">512 px</option><option value="1024" selected>1024 px</option><option value="2048">2048 px (print)</option></select></div>
-        <div class="hist-head"><h3>Saved codes</h3><button class="btn small" id="clearHist" style="display:none">Clear all</button></div>
+        <div class="tools">
+          <button type="button" class="btn" id="scanBtn"><svg class="i" viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M4 12h16"/></svg><span data-i18n="t_scan"></span></button>
+          <button type="button" class="btn" id="printBtn"><svg class="i" viewBox="0 0 24 24"><path d="M7 9V3h10v6M7 17H4v-6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v6h-3"/><path d="M7 14h10v7H7z"/></svg><span data-i18n="t_print"></span></button>
+          <button type="button" class="btn" id="bulkBtn"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><path d="M17 14v6M14 17h6"/></svg><span data-i18n="t_bulk"></span></button>
+        </div>
+        <div class="size-row"><span data-i18n="pngsize"></span>
+          <select id="pngSize"><option value="512">512 px</option><option value="1024" selected>1024 px</option><option value="2048">2048 px</option></select></div>
+        <div class="hist-head"><h3 data-i18n="saved"></h3><button type="button" class="btn small" id="clearHist" style="display:none" data-i18n="clearall"></button></div>
         <div class="hist" id="hist"></div>
       </div>
     </aside>
   </div>
-  <footer>QR Studio by BishiSystems · Everything stays on your device · “QR Code” is a registered trademark of DENSO WAVE INCORPORATED</footer>
+  <footer>QR Studio by <a href="https://bishisystems.com" target="_blank" rel="noopener">BishiSystems</a> · <span data-i18n="footer_a"></span> · <span data-i18n="footer_tm"></span></footer>
 </div>
-<div class="toast" id="toast"></div>
 
-<script id="qr-encoder">
-/* QR code encoder (ISO/IEC 18004), byte mode, versions 1-40. Written for QR Studio. */
-const QR = (() => {
-  const ECC = {
-    L:[-1,7,10,15,20,26,18,20,24,30,18,20,24,26,30,22,24,28,30,28,28,28,28,30,30,26,28,30,30,30,30,30,30,30,30,30,30,30,30,30,30],
-    M:[-1,10,16,26,18,24,16,18,22,22,26,30,22,22,24,24,28,28,26,26,26,26,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28],
-    Q:[-1,13,22,18,26,18,24,18,22,20,24,28,26,24,20,30,24,28,28,26,30,28,30,30,30,30,28,30,30,30,30,30,30,30,30,30,30,30,30,30,30],
-    H:[-1,17,28,22,16,22,28,26,26,24,28,24,28,22,24,24,30,28,28,26,28,30,24,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30]};
-  const BLK = {
-    L:[-1,1,1,1,1,1,2,2,2,2,4,4,4,4,4,6,6,6,6,7,8,8,9,9,10,12,12,12,13,14,15,16,17,18,19,19,20,21,22,24,25],
-    M:[-1,1,1,1,2,2,4,4,4,5,5,5,8,9,9,10,10,11,13,14,16,17,17,18,20,21,23,25,26,28,29,31,33,35,37,38,40,43,45,47,49],
-    Q:[-1,1,1,2,2,4,4,6,6,8,8,8,10,12,16,12,17,16,18,21,20,23,23,25,27,29,34,34,35,38,40,43,45,48,51,53,56,59,62,65,68],
-    H:[-1,1,1,2,4,4,4,5,6,8,8,11,11,16,16,18,16,19,21,25,25,25,34,30,32,35,37,40,42,45,48,51,54,57,60,63,66,70,74,77,81]};
-  const FMT = {L:1, M:0, Q:3, H:2};
+<dialog id="scanDlg">
+  <div class="dhead"><h2 data-i18n="t_scan"></h2><button type="button" class="icon-btn" data-close data-i18n-aria="close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="dbody">
+    <h3 data-i18n="sc_this"></h3>
+    <div class="result" id="scanResult"></div>
+    <h3 data-i18n="sc_cam"></h3>
+    <p data-i18n="sc_camhint"></p>
+    <div id="camTools">
+      <div class="row"><button type="button" class="btn small" id="camBtn" data-i18n="sc_start"></button>
+        <label class="btn small" style="cursor:pointer"><span data-i18n="sc_image"></span><input type="file" id="camFile" accept="image/*" hidden></label></div>
+      <video id="camVideo" playsinline muted style="display:none;margin-top:12px"></video>
+      <div class="camres" id="camResult" style="margin-top:10px"></div>
+    </div>
+    <p id="camNo" data-i18n="sc_nosupport"></p>
+  </div>
+</dialog>
 
-  const rawModules = v => { let r = (16*v + 128)*v + 64; if (v >= 2) { const na = Math.floor(v/7) + 2; r -= (25*na - 10)*na - 55; if (v >= 7) r -= 36; } return r; };
-  const dataCw = (v, e) => Math.floor(rawModules(v)/8) - ECC[e][v]*BLK[e][v];
-  const gmul = (x, y) => { let z = 0; for (let i = 7; i >= 0; i--) { z = (z << 1) ^ ((z >>> 7)*0x11D); z ^= ((y >>> i) & 1)*x; } return z; };
-  const rsDivisor = d => { const r = new Array(d).fill(0); r[d-1] = 1; let root = 1;
-    for (let i = 0; i < d; i++) { for (let j = 0; j < d; j++) { r[j] = gmul(r[j], root); if (j+1 < d) r[j] ^= r[j+1]; } root = gmul(root, 2); } return r; };
-  const rsRemainder = (data, div) => { const r = new Array(div.length).fill(0);
-    for (const b of data) { const f = b ^ r.shift(); r.push(0); for (let i = 0; i < div.length; i++) r[i] ^= gmul(div[i], f); } return r; };
-  const alignPos = v => { if (v === 1) return []; const na = Math.floor(v/7) + 2, size = v*4 + 17;
-    const step = v === 32 ? 26 : Math.ceil((v*4 + 4)/(na*2 - 2))*2; const res = [6];
-    for (let p = size - 7; res.length < na; p -= step) res.splice(1, 0, p); return res; };
-  const MASKS = [
-    (x,y) => (x+y)%2 === 0, (x,y) => y%2 === 0, (x,y) => x%3 === 0, (x,y) => (x+y)%3 === 0,
-    (x,y) => (Math.floor(x/3) + Math.floor(y/2))%2 === 0, (x,y) => x*y%2 + x*y%3 === 0,
-    (x,y) => (x*y%2 + x*y%3)%2 === 0, (x,y) => ((x+y)%2 + x*y%3)%2 === 0];
+<dialog id="bulkDlg">
+  <div class="dhead"><h2 data-i18n="bk_title"></h2><button type="button" class="icon-btn" data-close data-i18n-aria="close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="dbody">
+    <p data-i18n="bk_help"></p>
+    <textarea class="input" id="bulkText" data-i18n-ph="bk_ph" spellcheck="false"></textarea>
+    <div class="row"><label class="btn small" style="cursor:pointer"><span data-i18n="bk_load"></span><input type="file" id="bulkFile" accept=".csv,.txt,text/plain,text/csv" hidden></label>
+      <small data-i18n="bk_style"></small></div>
+    <div class="row"><span class="flabel" style="width:110px" data-i18n="bk_as"></span><div class="seg" id="bulkModeSeg"><button type="button" class="on" data-v="url" data-i18n="bk_link"></button><button type="button" data-v="text" data-i18n="bk_text"></button></div></div>
+    <div class="row"><span class="flabel" style="width:110px" data-i18n="bk_format"></span><div class="seg" id="bulkFmtSeg"><button type="button" class="on" data-v="png">PNG</button><button type="button" data-v="svg">SVG</button></div></div>
+    <label class="check"><input type="checkbox" id="bulkLabel" checked> <span data-i18n="bk_label"></span></label>
+    <div class="row"><button type="button" class="btn primary" id="bulkGo" data-i18n="bk_go"></button><span class="hint" id="bulkMsg" role="status"></span></div>
+  </div>
+</dialog>
 
-  function penalty(M) {
-    const n = M.length; let p = 0, dark = 0;
-    const A = [1,0,1,1,1,0,1,0,0,0,0], B = [0,0,0,0,1,0,1,1,1,0,1];
-    for (let dir = 0; dir < 2; dir++) for (let a = 0; a < n; a++) {
-      const line = []; for (let b = 0; b < n; b++) line.push(dir ? M[b][a] : M[a][b]);
-      let run = 1;
-      for (let b = 1; b < n; b++) { if (line[b] === line[b-1]) run++; else { if (run >= 5) p += run - 2; run = 1; } }
-      if (run >= 5) p += run - 2;
-      for (let b = 0; b + 11 <= n; b++) {
-        let ma = true, mb = true;
-        for (let k = 0; k < 11; k++) { const v = line[b+k] ? 1 : 0; if (v !== A[k]) ma = false; if (v !== B[k]) mb = false; }
-        if (ma) p += 40; if (mb) p += 40;
-      }
-    }
-    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
-      if (M[y][x]) dark++;
-      if (x < n-1 && y < n-1) { const c = M[y][x]; if (c === M[y][x+1] && c === M[y+1][x] && c === M[y+1][x+1]) p += 3; }
-    }
-    const total = n*n; p += (Math.ceil(Math.abs(dark*20 - total*10)/total) - 1)*10;
-    return p;
-  }
+<dialog id="printDlg">
+  <div class="dhead"><h2 data-i18n="pr_title"></h2><button type="button" class="icon-btn" data-close data-i18n-aria="close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="dbody">
+    <div class="row"><span class="flabel" style="width:120px" data-i18n="pr_per"></span>
+      <div class="seg" id="perSeg"><button type="button" data-v="1">1</button><button type="button" data-v="4">4</button><button type="button" class="on" data-v="6">6</button><button type="button" data-v="12">12</button><button type="button" data-v="20">20</button><button type="button" data-v="35">35</button></div></div>
+    <div class="row"><span class="flabel" style="width:120px" data-i18n="pr_pages"></span><input class="input" id="prPages" type="number" min="1" max="20" value="1" style="width:90px;height:36px"></div>
+    <label class="check"><input type="checkbox" id="prCut" checked> <span data-i18n="pr_cut"></span></label>
+    <p id="prInfo"></p>
+    <div><button type="button" class="btn primary" id="printGo" data-i18n="pr_go"></button></div>
+  </div>
+</dialog>
 
-  function encode(text, ecl = 'M', forceMask = -1) {
-    const bytes = Array.from(new TextEncoder().encode(text));
-    let ver = 1;
-    for (; ver <= 40; ver++) { const cc = ver < 10 ? 8 : 16; if (bytes.length < (1 << cc) && 4 + cc + bytes.length*8 <= dataCw(ver, ecl)*8) break; }
-    if (ver > 40) throw new Error('TOO_LONG');
-    const bits = []; const put = (val, len) => { for (let i = len - 1; i >= 0; i--) bits.push((val >>> i) & 1); };
-    put(4, 4); put(bytes.length, ver < 10 ? 8 : 16); bytes.forEach(b => put(b, 8));
-    const cap = dataCw(ver, ecl)*8;
-    put(0, Math.min(4, cap - bits.length)); put(0, (8 - bits.length % 8) % 8);
-    for (let pad = 0xEC; bits.length < cap; pad ^= 0xEC ^ 0x11) put(pad, 8);
-    const data = []; for (let i = 0; i < bits.length; i += 8) { let b = 0; for (let j = 0; j < 8; j++) b = (b << 1) | bits[i+j]; data.push(b); }
-
-    const nb = BLK[ecl][ver], el = ECC[ecl][ver], raw = Math.floor(rawModules(ver)/8);
-    const nShort = nb - raw % nb, shortLen = Math.floor(raw/nb), div = rsDivisor(el), blocks = [];
-    for (let i = 0, k = 0; i < nb; i++) {
-      const dat = data.slice(k, k + shortLen - el + (i < nShort ? 0 : 1)); k += dat.length;
-      const ecc = rsRemainder(dat, div); if (i < nShort) dat.push(0); blocks.push(dat.concat(ecc));
-    }
-    const cw = [];
-    for (let i = 0; i < blocks[0].length; i++) blocks.forEach((b, j) => { if (i !== shortLen - el || j >= nShort) cw.push(b[i]); });
-
-    const size = ver*4 + 17;
-    const M = Array.from({length: size}, () => new Array(size).fill(false));
-    const F = Array.from({length: size}, () => new Array(size).fill(false));
-    const set = (x, y, d) => { M[y][x] = d; F[y][x] = true; };
-    for (let i = 0; i < size; i++) { set(6, i, i % 2 === 0); set(i, 6, i % 2 === 0); }
-    const finder = (cx, cy) => { for (let dy = -4; dy <= 4; dy++) for (let dx = -4; dx <= 4; dx++) {
-      const d = Math.max(Math.abs(dx), Math.abs(dy)), x = cx + dx, y = cy + dy;
-      if (x >= 0 && x < size && y >= 0 && y < size) set(x, y, d !== 2 && d !== 4); } };
-    finder(3, 3); finder(size - 4, 3); finder(3, size - 4);
-    const ap = alignPos(ver), na = ap.length;
-    for (let i = 0; i < na; i++) for (let j = 0; j < na; j++) {
-      if ((i === 0 && j === 0) || (i === 0 && j === na-1) || (i === na-1 && j === 0)) continue;
-      for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) set(ap[i] + dx, ap[j] + dy, Math.max(Math.abs(dx), Math.abs(dy)) !== 1);
-    }
-    const drawFormat = mask => {
-      const d = FMT[ecl] << 3 | mask; let rem = d;
-      for (let i = 0; i < 10; i++) rem = (rem << 1) ^ ((rem >>> 9)*0x537);
-      const b = (d << 10 | rem) ^ 0x5412, g = i => ((b >>> i) & 1) === 1;
-      for (let i = 0; i <= 5; i++) set(8, i, g(i));
-      set(8, 7, g(6)); set(8, 8, g(7)); set(7, 8, g(8));
-      for (let i = 9; i < 15; i++) set(14 - i, 8, g(i));
-      for (let i = 0; i < 8; i++) set(size - 1 - i, 8, g(i));
-      for (let i = 8; i < 15; i++) set(8, size - 15 + i, g(i));
-      set(8, size - 8, true);
-    };
-    drawFormat(0);
-    if (ver >= 7) {
-      let rem = ver; for (let i = 0; i < 12; i++) rem = (rem << 1) ^ ((rem >>> 11)*0x1F25);
-      const b = ver << 12 | rem;
-      for (let i = 0; i < 18; i++) { const bit = ((b >>> i) & 1) === 1, a = size - 11 + i % 3, c = Math.floor(i/3); set(a, c, bit); set(c, a, bit); }
-    }
-    let i = 0;
-    for (let right = size - 1; right >= 1; right -= 2) {
-      if (right === 6) right = 5;
-      for (let vert = 0; vert < size; vert++) for (let j = 0; j < 2; j++) {
-        const x = right - j, up = ((right + 1) & 2) === 0, y = up ? size - 1 - vert : vert;
-        if (!F[y][x] && i < cw.length*8) { M[y][x] = ((cw[i >>> 3] >>> (7 - (i & 7))) & 1) === 1; i++; }
-      }
-    }
-    const applyMask = m => { for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) if (!F[y][x] && MASKS[m](x, y)) M[y][x] = !M[y][x]; };
-    let best = forceMask;
-    if (best < 0) {
-      let min = Infinity;
-      for (let m = 0; m < 8; m++) { applyMask(m); drawFormat(m); const p = penalty(M); if (p < min) { min = p; best = m; } applyMask(m); }
-    }
-    applyMask(best); drawFormat(best);
-    return { size, version: ver, ecl, mask: best, modules: M, bytes: bytes.length };
-  }
-  return { encode };
-})();
-</script>
-
-<script>
-/* ---------- icons ---------- */
-const IC = {
-  url:'<path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/>',
-  wifi:'<path d="M2.5 9a14 14 0 0 1 19 0"/><path d="M5.8 12.5a9.5 9.5 0 0 1 12.4 0"/><path d="M9 16a5 5 0 0 1 6 0"/><circle cx="12" cy="19.3" r=".9"/>',
-  contact:'<rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="11" r="2.2"/><path d="M5.6 16.5a3.6 3.6 0 0 1 6.8 0M15 10h3M15 13.5h3"/>',
-  whatsapp:'<path d="M4 20l1.3-3.8A8 8 0 1 1 8 19z"/><path d="M9.3 9.2c.2 2.3 2.4 4.6 5.3 5.3"/>',
-  email:'<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7.5l8.5 6 8.5-6"/>',
-  phone:'<path d="M5 4h3.5l2 5-2.5 1.5a11 11 0 0 0 5.5 5.5l1.5-2.5 5 2V19a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
-  sms:'<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
-  location:'<path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/>',
-  event:'<rect x="4" y="5" width="16" height="16" rx="2.5"/><path d="M16 3v4M8 3v4M4 11h16"/>',
-  text:'<path d="M5 6h14M5 12h14M5 18h9"/>',
-  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
-  moon:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
-  x:'<path d="M6 6l12 12M18 6L6 18"/>',
-  qr:'<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM14 18h2M18 14h2"/>'
-};
-const icon = (k, cls = 'i') => `<svg class="${cls}" viewBox="0 0 24 24">${IC[k]}</svg>`;
-
-/* ---------- content types ---------- */
-const escWifi = s => String(s || '').replace(/([\\;,:"])/g, '\\$1');
-const escV = s => String(s || '').replace(/\\/g, '\\\\').replace(/\r?\n/g, '\\n').replace(/([,;])/g, '\\$1');
-const icsDate = v => v ? v.replace(/[-:]/g, '') + (v.length === 16 ? '00' : '') : '';
-const TYPES = {
-  url:{name:'Link', title:'Website link', f:[{k:'url', l:'Link', t:'url', ph:'https://bishisystems.com'}],
-    b:d => { let u = (d.url || '').trim(); if (!u) return ''; if (!/^[a-z][a-z0-9+.-]*:/i.test(u)) u = 'https://' + u; return u; },
-    label:d => d.url},
-  wifi:{name:'WiFi', title:'WiFi network', f:[{k:'ssid', l:'Network name', ph:'MyHomeWiFi'}, {k:'pass', l:'Password', ph:'WiFi password', half:1},
-      {k:'enc', l:'Security', t:'select', o:[['WPA','WPA / WPA2 / WPA3'],['WEP','WEP'],['nopass','No password']], half:1}, {k:'hidden', l:'Hidden network', t:'check'}],
-    b:d => { if (!d.ssid) return ''; const e = d.enc || 'WPA'; return `WIFI:T:${e};S:${escWifi(d.ssid)};${e !== 'nopass' ? `P:${escWifi(d.pass)};` : ''}${d.hidden ? 'H:true;' : ''};`; },
-    label:d => 'WiFi: ' + d.ssid},
-  contact:{name:'Contact', title:'Contact card', f:[{k:'first', l:'First name', ph:'Ibish', half:1}, {k:'last', l:'Last name', ph:'Selmani', half:1},
-      {k:'phone', l:'Mobile', t:'tel', ph:'+49 151 2345678', half:1}, {k:'email', l:'Email', t:'email', ph:'name@company.com', half:1},
-      {k:'org', l:'Company', ph:'BishiSystems', half:1}, {k:'job', l:'Job title', ph:'Developer', half:1},
-      {k:'web', l:'Website', t:'url', ph:'https://bishisystems.com'}, {k:'street', l:'Street', ph:'Hauptstraße 1'},
-      {k:'zip', l:'Postcode', ph:'10115', half:1}, {k:'city', l:'City', ph:'Berlin', half:1}, {k:'country', l:'Country', ph:'Germany'}],
-    b:d => { if (!(d.first || d.last || d.phone || d.email || d.org)) return '';
-      const L = ['BEGIN:VCARD', 'VERSION:3.0', `N:${escV(d.last)};${escV(d.first)};;;`, `FN:${escV([d.first, d.last].filter(Boolean).join(' ') || d.org)}`];
-      if (d.org) L.push('ORG:' + escV(d.org)); if (d.job) L.push('TITLE:' + escV(d.job));
-      if (d.phone) L.push('TEL;TYPE=CELL:' + d.phone.trim()); if (d.email) L.push('EMAIL:' + d.email.trim());
-      if (d.web) L.push('URL:' + d.web.trim());
-      if (d.street || d.city || d.zip || d.country) L.push(`ADR;TYPE=WORK:;;${escV(d.street)};${escV(d.city)};;${escV(d.zip)};${escV(d.country)}`);
-      L.push('END:VCARD'); return L.join('\n'); },
-    label:d => [d.first, d.last].filter(Boolean).join(' ') || d.org},
-  whatsapp:{name:'WhatsApp', title:'WhatsApp chat', f:[{k:'phone', l:'Phone number with country code', t:'tel', ph:'+49 151 2345678'}, {k:'msg', l:'Message (optional)', t:'textarea', ph:'Hello! I saw your QR code…'}],
-    b:d => { const n = (d.phone || '').replace(/\D/g, '').replace(/^00/, ''); if (!n) return ''; return 'https://wa.me/' + n + (d.msg ? '?text=' + encodeURIComponent(d.msg) : ''); },
-    label:d => 'WhatsApp: ' + d.phone},
-  email:{name:'Email', title:'Email', f:[{k:'to', l:'Send to', t:'email', ph:'name@company.com'}, {k:'subject', l:'Subject', ph:'Hello'}, {k:'body', l:'Message', t:'textarea', ph:'Write your message…'}],
-    b:d => { if (!d.to) return ''; const q = []; if (d.subject) q.push('subject=' + encodeURIComponent(d.subject)); if (d.body) q.push('body=' + encodeURIComponent(d.body));
-      return 'mailto:' + d.to.trim() + (q.length ? '?' + q.join('&') : ''); },
-    label:d => d.to},
-  phone:{name:'Phone', title:'Phone call', f:[{k:'phone', l:'Phone number', t:'tel', ph:'+49 151 2345678'}],
-    b:d => { const n = (d.phone || '').replace(/[^\d+]/g, ''); return n ? 'tel:' + n : ''; }, label:d => d.phone},
-  sms:{name:'SMS', title:'Text message', f:[{k:'phone', l:'Phone number', t:'tel', ph:'+49 151 2345678'}, {k:'msg', l:'Message', t:'textarea', ph:'Your message…'}],
-    b:d => { const n = (d.phone || '').replace(/[^\d+]/g, ''); return n ? `SMSTO:${n}:${d.msg || ''}` : ''; }, label:d => 'SMS: ' + d.phone},
-  location:{name:'Location', title:'Place on the map', f:[{k:'addr', l:'Address or place name', ph:'Brandenburger Tor, Berlin'},
-      {k:'lat', l:'Latitude (optional)', ph:'52.5163', half:1}, {k:'lng', l:'Longitude (optional)', ph:'13.3777', half:1}],
-    b:d => { const la = (d.lat || '').trim(), ln = (d.lng || '').trim();
-      if (la && ln) return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(la + ',' + ln)}`;
-      return d.addr ? 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(d.addr.trim()) : ''; },
-    label:d => d.addr || `${d.lat}, ${d.lng}`},
-  event:{name:'Event', title:'Calendar event', f:[{k:'title', l:'Event name', ph:'Grand opening'}, {k:'start', l:'Starts', t:'datetime-local', half:1},
-      {k:'end', l:'Ends', t:'datetime-local', half:1}, {k:'where', l:'Location', ph:'Hauptstraße 1, Berlin'}, {k:'desc', l:'Details', t:'textarea', ph:'What should guests know?'}],
-    b:d => { if (!d.title) return ''; const L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'BEGIN:VEVENT', 'SUMMARY:' + escV(d.title)];
-      if (d.start) L.push('DTSTART:' + icsDate(d.start)); if (d.end) L.push('DTEND:' + icsDate(d.end));
-      if (d.where) L.push('LOCATION:' + escV(d.where)); if (d.desc) L.push('DESCRIPTION:' + escV(d.desc));
-      L.push('END:VEVENT', 'END:VCALENDAR'); return L.join('\n'); },
-    label:d => d.title},
-  text:{name:'Text', title:'Plain text', f:[{k:'text', l:'Your text', t:'textarea', ph:'Write anything…'}], b:d => d.text || '', label:d => d.text}
-};
-
-const FG = [['#141318','Ink'],['#2f2a7a','Indigo'],['#0c3b66','Navy'],['#0f6e56','Emerald'],['#8f3a1c','Terracotta'],['#8a6a2f','Gold'],['#7a1f45','Plum']];
-const BG = [['#ffffff','White'],['#fbf7ee','Cream'],['#eef3f1','Mint'],['#f3f0fa','Lilac']];
-const DOTS = [['square','Square'],['rounded','Liquid'],['dots','Dots'],['soft','Soft']];
-const EYES = [['square','Square'],['rounded','Rounded'],['circle','Circle']];
-const ECLS = [['L','Low'],['M','Normal'],['Q','High'],['H','Max']];
-
-/* ---------- state ---------- */
-const DEFAULT = {type:'url', data:{url:{url:'https://bishisystems.com'}},
-  style:{fg:'#141318', bg:'#ffffff', eye:'', dots:'rounded', eyes:'rounded', frame:false, frameText:'SCAN ME', ecl:'M', transparent:false, logo:null}};
-const load = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v ?? d; } catch { return d; } };
-const store = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; } };
-let state = load('qrs-state', null) || structuredClone(DEFAULT);
-state.style = Object.assign({}, DEFAULT.style, state.style); state.data = state.data || {};
-if (!TYPES[state.type]) state.type = 'url';
-let history = load('qrs-history', []);
-let current = null;
-
-const $ = id => document.getElementById(id);
-const escX = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const f3 = v => +v.toFixed(3);
-
-/* ---------- SVG rendering ---------- */
-function rr(x, y, w, h, r) {
-  r = Math.min(r, w/2, h/2);
-  if (r <= 0) return `M${f3(x)} ${f3(y)}h${f3(w)}v${f3(h)}h${f3(-w)}z`;
-  return `M${f3(x+r)} ${f3(y)}h${f3(w-2*r)}a${r} ${r} 0 0 1 ${r} ${r}v${f3(h-2*r)}a${r} ${r} 0 0 1 ${-r} ${r}h${f3(-(w-2*r))}a${r} ${r} 0 0 1 ${-r} ${-r}v${f3(-(h-2*r))}a${r} ${r} 0 0 1 ${r} ${-r}z`;
-}
-function buildSVG(qr, st, px) {
-  const n = qr.size, q = 4, fr = st.frame, W = n + 2*q + (fr ? 2 : 0), H = W + (fr ? 5 : 0), o = q + (fr ? 1 : 0);
-  const fg = st.fg, eye = st.eye || st.fg, solidBg = st.transparent ? '#ffffff' : st.bg;
-  let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}"${px ? ` width="${px}" height="${Math.round(px*H/W)}"` : ''} shape-rendering="geometricPrecision">`;
-  if (fr) {
-    s += `<path fill-rule="evenodd" fill="${fg}" d="${rr(0, 0, W, H, 2.4)}${rr(1, 1, W-2, W-2, 1.6)}"/>`;
-    if (!st.transparent) s += `<path fill="${st.bg}" d="${rr(1, 1, W-2, W-2, 1.6)}"/>`;
-    const t = (st.frameText || 'SCAN ME').slice(0, 24);
-    const fs = Math.min(2.6, (W - 4) / Math.max(4, t.length*0.68));
-    s += `<text x="${W/2}" y="${f3(W + 2.5 + fs*0.36)}" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="700" font-size="${f3(fs)}" letter-spacing="${f3(fs*0.08)}" fill="${solidBg}">${escX(t)}</text>`;
-  } else if (!st.transparent) {
-    s += `<rect width="${W}" height="${H}" rx="1.2" fill="${st.bg}"/>`;
-  }
-  // logo hole
-  let lx = -1, ls = 0;
-  if (st.logo) { ls = Math.round(n*0.22); if ((n - ls) % 2) ls++; lx = (n - ls)/2; }
-  const inLogo = (x, y) => lx >= 0 && x >= lx && x < lx + ls && y >= lx && y < lx + ls;
-  const inFinder = (x, y) => (x < 7 && y < 7) || (x >= n-7 && y < 7) || (x < 7 && y >= n-7);
-  const dark = (x, y) => x >= 0 && y >= 0 && x < n && y < n && qr.modules[y][x] && !inFinder(x, y) && !inLogo(x, y);
-  let d = '';
-  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
-    if (!dark(x, y)) continue;
-    const X = x + o, Y = y + o;
-    if (st.dots === 'square') d += `M${X} ${Y}h1.02v1.02h-1.02z`;
-    else if (st.dots === 'dots') { const r = 0.43; d += `M${f3(X+0.5-r)} ${Y+0.5}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0z`; }
-    else if (st.dots === 'soft') d += rr(X + 0.06, Y + 0.06, 0.88, 0.88, 0.26);
-    else { // liquid: round only the outer corners
-      const r = 0.5, u = dark(x, y-1), dn = dark(x, y+1), l = dark(x-1, y), rt = dark(x+1, y);
-      const tl = !u && !l, tr = !u && !rt, br = !dn && !rt, bl = !dn && !l;
-      d += `M${tl ? X+r : X} ${Y}H${tr ? X+1-r : X+1.02}` + (tr ? `A${r} ${r} 0 0 1 ${X+1} ${Y+r}` : '')
-        + `V${br ? Y+1-r : Y+1.02}` + (br ? `A${r} ${r} 0 0 1 ${X+1-r} ${Y+1}` : '')
-        + `H${bl ? X+r : X}` + (bl ? `A${r} ${r} 0 0 1 ${X} ${Y+1-r}` : '')
-        + `V${tl ? Y+r : Y}` + (tl ? `A${r} ${r} 0 0 1 ${X+r} ${Y}` : '') + 'z';
-    }
-  }
-  s += `<path fill="${fg}" d="${d}"/>`;
-  const R = {square:[0, 0, 0], rounded:[2.2, 1.3, 0.9], circle:[3.5, 2.5, 1.5]}[st.eyes] || [0, 0, 0];
-  let e = '', ei = '';
-  for (const [ex, ey] of [[0, 0], [n-7, 0], [0, n-7]]) {
-    e += rr(ex+o, ey+o, 7, 7, R[0]) + rr(ex+o+1, ey+o+1, 5, 5, R[1]);
-    ei += rr(ex+o+2, ey+o+2, 3, 3, R[2]);
-  }
-  s += `<path fill-rule="evenodd" fill="${eye}" d="${e}"/><path fill="${eye}" d="${ei}"/>`;
-  if (st.logo) {
-    s += `<path fill="${solidBg}" d="${rr(lx+o, lx+o, ls, ls, 0.9)}"/>`;
-    s += `<image href="${st.logo}" x="${lx+o+0.5}" y="${lx+o+0.5}" width="${ls-1}" height="${ls-1}" preserveAspectRatio="xMidYMid meet"/>`;
-  }
-  return s + '</svg>';
-}
-
-/* ---------- UI building ---------- */
-function buildTypes() {
-  $('types').innerHTML = Object.entries(TYPES).map(([k, t]) =>
-    `<button class="type${k === state.type ? ' on' : ''}" data-type="${k}" aria-pressed="${k === state.type}">${icon(k)}${t.name}</button>`).join('');
-}
-function buildFields() {
-  const t = TYPES[state.type], data = state.data[state.type] || (state.data[state.type] = {});
-  $('contentTitle').textContent = t.title;
-  const box = $('fields'); box.textContent = '';
-  t.f.forEach(fd => {
-    const wrap = document.createElement('div'); wrap.className = 'field' + (fd.half ? ' half' : '');
-    const id = 'f_' + state.type + '_' + fd.k;
-    if (fd.t === 'check') {
-      const lab = document.createElement('label'); lab.className = 'check';
-      const inp = document.createElement('input'); inp.type = 'checkbox'; inp.id = id; inp.checked = !!data[fd.k];
-      inp.addEventListener('change', () => { data[fd.k] = inp.checked; update(); });
-      lab.append(inp, document.createTextNode(fd.l)); wrap.append(lab); box.append(wrap); return;
-    }
-    const lab = document.createElement('label'); lab.htmlFor = id; lab.textContent = fd.l;
-    let inp;
-    if (fd.t === 'textarea') inp = document.createElement('textarea');
-    else if (fd.t === 'select') { inp = document.createElement('select'); fd.o.forEach(([v, txt]) => inp.add(new Option(txt, v))); }
-    else { inp = document.createElement('input'); inp.type = fd.t || 'text'; }
-    inp.className = 'input'; inp.id = id; if (fd.ph) inp.placeholder = fd.ph;
-    if (fd.t === 'url' || fd.t === 'email' || fd.t === 'tel') inp.setAttribute('autocomplete', 'off');
-    inp.value = data[fd.k] ?? (fd.t === 'select' ? fd.o[0][0] : '');
-    if (fd.t === 'select') data[fd.k] = inp.value;
-    inp.addEventListener('input', () => { data[fd.k] = inp.value; update(); });
-    wrap.append(lab, inp); box.append(wrap);
-  });
-}
-function swatches(boxId, list, key) {
-  const box = $(boxId);
-  box.innerHTML = list.map(([c, n]) => `<button class="swatch" style="background:${c}" data-c="${c}" title="${n}" aria-label="${n}"></button>`).join('')
-    + `<span class="color" title="Pick any color"><input type="color" aria-label="Pick any color"></span>`;
-  box.addEventListener('click', e => { const b = e.target.closest('.swatch'); if (!b) return; state.style[key] = b.dataset.c; if (key === 'bg') state.style.transparent = false; update(); });
-  box.querySelector('input[type=color]').addEventListener('input', e => { state.style[key] = e.target.value; if (key === 'bg') state.style.transparent = false; update(); });
-}
-function seg(boxId, list, key) {
-  const box = $(boxId);
-  box.innerHTML = list.map(([v, n]) => `<button data-v="${v}">${n}</button>`).join('');
-  box.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; state.style[key] = b.dataset.v; update(); });
-}
-function syncStyleUI() {
-  const st = state.style;
-  document.querySelectorAll('#fgSwatches .swatch').forEach(b => b.classList.toggle('on', b.dataset.c === st.fg));
-  document.querySelectorAll('#bgSwatches .swatch').forEach(b => b.classList.toggle('on', !st.transparent && b.dataset.c === st.bg));
-  [['dotsSeg', 'dots'], ['eyesSeg', 'eyes'], ['eclSeg', 'ecl']].forEach(([id, k]) =>
-    document.querySelectorAll(`#${id} button`).forEach(b => b.classList.toggle('on', b.dataset.v === (k === 'ecl' && st.logo ? 'H' : st[k]))));
-  $('transparent').checked = st.transparent;
-  $('eyeColor').value = st.eye || st.fg; $('eyeReset').style.display = st.eye ? '' : 'none';
-  $('frame').checked = st.frame; $('frameText').disabled = !st.frame; $('frameText').value = st.frameText;
-  $('logoPrev').style.display = st.logo ? '' : 'none'; if (st.logo) $('logoPrev').src = st.logo;
-  $('logoRemove').style.display = st.logo ? '' : 'none'; $('logoLabel').textContent = st.logo ? 'Change' : 'Add logo';
-  $('eclNote').textContent = st.logo ? 'Set to Max because of the logo' : '';
-  $('stage').classList.toggle('solid', !st.transparent);
-}
-
-/* ---------- main update ---------- */
-function update() {
-  const t = TYPES[state.type], data = state.data[state.type] || {};
-  const payload = t.b(data);
-  syncStyleUI();
-  store('qrs-state', state);
-  $('err').textContent = '';
-  if (!payload) {
-    current = null;
-    $('qr').innerHTML = `<div class="empty">${icon('qr')}<div>Fill in the fields to see your QR code</div></div>`;
-    $('meta').innerHTML = ''; return;
-  }
-  const ecl = state.style.logo ? 'H' : state.style.ecl;
-  try { current = {qr: QR.encode(payload, ecl), payload}; }
-  catch (e) {
-    current = null; $('qr').innerHTML = '';
-    $('meta').innerHTML = '';
-    $('err').textContent = 'Too much content for one QR code. Make the text shorter' + (ecl !== 'L' ? ' or lower the strength.' : '.');
-    return;
-  }
-  $('qr').innerHTML = buildSVG(current.qr, state.style);
-  const q = current.qr;
-  $('meta').innerHTML = `<span>Version ${q.version}</span><span>${q.size}×${q.size}</span><span>${q.bytes} bytes</span>`;
-  if (q.version > 15) $('err').textContent = 'Lots of content: print it big so phones can read it.';
-  const fgL = lum(state.style.fg), bgL = state.style.transparent ? 1 : lum(state.style.bg);
-  if (bgL < fgL) $('err').textContent = 'Tip: some phones cannot read light codes on dark backgrounds.';
-  else if ((bgL + 0.05)/(fgL + 0.05) < 3) $('err').textContent = 'Low contrast: phones may not scan this. Use a darker color.';
-}
-function lum(hex) {
-  const v = parseInt(hex.slice(1), 16), c = [v >> 16, (v >> 8) & 255, v & 255].map(x => { x /= 255; return x <= 0.03928 ? x/12.92 : ((x + 0.055)/1.055) ** 2.4; });
-  return 0.2126*c[0] + 0.7152*c[1] + 0.0722*c[2];
-}
-
-/* ---------- export ---------- */
-function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('show'), 2200); }
-const fileName = ext => `qr-${state.type}-${new Date().toISOString().slice(0, 10)}.${ext}`;
-function need() { if (!current) { toast('Fill in the fields first'); return false; } return true; }
-function download(blob, name) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1500); }
-function pngBlob() {
-  return new Promise((res, rej) => {
-    const px = +$('pngSize').value, svg = buildSVG(current.qr, state.style, px);
-    const img = new Image();
-    img.onload = () => {
-      const c = document.createElement('canvas'); c.width = img.width || px; c.height = img.height || px;
-      const g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(img, 0, 0, c.width, c.height);
-      c.toBlob(b => b ? res(b) : rej(new Error('png')), 'image/png');
-    };
-    img.onerror = rej;
-    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
-  });
-}
-$('dlPng').onclick = async () => { if (!need()) return; try { download(await pngBlob(), fileName('png')); saveHistory(true); toast('PNG downloaded'); } catch { toast("Couldn't make the PNG. Try SVG."); } };
-$('dlSvg').onclick = () => { if (!need()) return; download(new Blob([buildSVG(current.qr, state.style, 1024)], {type:'image/svg+xml'}), fileName('svg')); saveHistory(true); toast('SVG downloaded'); };
-$('copyBtn').onclick = async () => {
-  if (!need()) return;
-  try { await navigator.clipboard.write([new ClipboardItem({'image/png': pngBlob()})]); toast('Image copied'); }
-  catch { toast("Your browser blocked copying. Use PNG instead."); }
-};
-$('saveBtn').onclick = () => { if (need()) { saveHistory(false); toast('Saved'); } };
-
-/* ---------- history ---------- */
-function saveHistory(quiet) {
-  const t = TYPES[state.type], data = structuredClone(state.data[state.type] || {});
-  const label = String(t.label(data) || t.name).slice(0, 80);
-  const key = state.type + '|' + JSON.stringify(data) + '|' + JSON.stringify(state.style);
-  history = history.filter(h => h.key !== key);
-  history.unshift({key, type:state.type, data, style:structuredClone(state.style), label, time:Date.now()});
-  history = history.slice(0, 10);
-  if (!store('qrs-history', history)) { history.forEach(h => h.style.logo = null); store('qrs-history', history); if (!quiet) toast('Saved without the logo (storage full)'); }
-  renderHistory();
-}
-function renderHistory() {
-  const box = $('hist'); box.textContent = '';
-  $('clearHist').style.display = history.length ? '' : 'none';
-  if (!history.length) { box.innerHTML = '<div class="hist-empty">Codes you save or download show up here.</div>'; return; }
-  history.forEach((h, i) => {
-    const el = document.createElement('div'); el.className = 'hitem'; el.tabIndex = 0;
-    const th = document.createElement('div'); th.className = 'hthumb';
-    try { const p = TYPES[h.type].b(h.data); th.innerHTML = buildSVG(QR.encode(p, h.style.logo ? 'H' : h.style.ecl), Object.assign({}, h.style, {frame:false})); } catch {}
-    const tx = document.createElement('div'); tx.className = 'htext';
-    const a = document.createElement('div'); a.textContent = h.label;
-    const sm = document.createElement('small'); sm.textContent = TYPES[h.type].name + ' · ' + new Date(h.time).toLocaleString([], {dateStyle:'medium', timeStyle:'short'});
-    tx.append(a, sm);
-    const del = document.createElement('button'); del.className = 'hdel'; del.setAttribute('aria-label', 'Remove'); del.innerHTML = icon('x');
-    del.onclick = ev => { ev.stopPropagation(); history.splice(i, 1); store('qrs-history', history); renderHistory(); };
-    const open = () => { state.type = h.type; state.data[h.type] = structuredClone(h.data); state.style = Object.assign({}, DEFAULT.style, structuredClone(h.style)); buildTypes(); buildFields(); update(); window.scrollTo({top:0, behavior:'smooth'}); };
-    el.onclick = open; el.onkeydown = ev => { if (ev.key === 'Enter') open(); };
-    el.append(th, tx, del); box.append(el);
-  });
-}
-$('clearHist').onclick = () => { if (confirm('Remove all saved codes from this device?')) { history = []; store('qrs-history', history); renderHistory(); } };
-
-/* ---------- events ---------- */
-$('types').addEventListener('click', e => { const b = e.target.closest('.type'); if (!b) return; state.type = b.dataset.type; buildTypes(); buildFields(); update(); });
-$('transparent').onchange = e => { state.style.transparent = e.target.checked; update(); };
-$('eyeColor').oninput = e => { state.style.eye = e.target.value; update(); };
-$('eyeReset').onclick = () => { state.style.eye = ''; update(); };
-$('frame').onchange = e => { state.style.frame = e.target.checked; update(); };
-$('frameText').oninput = e => { state.style.frameText = e.target.value; update(); };
-$('logoRemove').onclick = () => { state.style.logo = null; update(); };
-$('logoFile').onchange = e => {
-  const file = e.target.files[0]; e.target.value = '';
-  if (!file || !file.type.startsWith('image/')) { if (file) toast('Choose an image file'); return; }
-  const url = URL.createObjectURL(file), img = new Image();
-  img.onload = () => {
-    const m = 256, k = Math.min(1, m / Math.max(img.width, img.height)), c = document.createElement('canvas');
-    c.width = Math.max(1, Math.round(img.width*k)); c.height = Math.max(1, Math.round(img.height*k));
-    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
-    state.style.logo = c.toDataURL('image/png'); update();
-  };
-  img.onerror = () => { URL.revokeObjectURL(url); toast("Couldn't read that image"); };
-  img.src = url;
-};
-function setTheme(t) { document.documentElement.dataset.theme = t; $('themeBtn').innerHTML = icon(t === 'dark' ? 'sun' : 'moon'); store('qrs-theme', t); }
-$('themeBtn').onclick = () => setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
-
-/* ---------- start ---------- */
-setTheme(load('qrs-theme', matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
-swatches('fgSwatches', FG, 'fg'); swatches('bgSwatches', BG, 'bg');
-seg('dotsSeg', DOTS, 'dots'); seg('eyesSeg', EYES, 'eyes'); seg('eclSeg', ECLS, 'ecl');
-buildTypes(); buildFields(); update(); renderHistory();
-</script>
+<div class="toast" id="toast" role="status"></div>
+<script src="js/qr.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/files.js"></script>
+<script src="js/app.js"></script>
 </body>
 </html>
