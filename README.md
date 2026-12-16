@@ -9,4 +9,6 @@ Free, offline QR code generator by BishiSystems. No sign-up, no outside librarie
 - Print sheet: A4 PDF with cut lines
 - English, Shqip, Deutsch
 
-Live: https://ibishselmani.github.io/qr-studio/
+Live: https://qr.bishisystems.com
+
+Created by Ibish Selmani · BishiSystems (https://bishisystems.com)
