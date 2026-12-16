@@ -1,0 +1,10 @@
+.git
+.claude
+.gitignore
+.assetsignore
+wrangler.jsonc
+README.md
+CNAME
+node_modules
+.wrangler
+_headers.bak

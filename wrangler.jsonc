@@ -1,0 +1,13 @@
+// Static-only hosting on Cloudflare (Workers static assets, free plan). No Worker code runs.
+// Deploy: npx --yes wrangler@4 deploy
+{
+  "name": "qr-studio",
+  "compatibility_date": "2026-12-16",
+  // Public address (bishisystems.com DNS is on Cloudflare); the *.workers.dev link is turned off
+  "routes": [{ "pattern": "qr.bishisystems.com", "custom_domain": true }],
+  "workers_dev": false,
+  "assets": { "directory": "./" },
+  // DSGVO: no request logging
+  "observability": { "enabled": false },
+  "send_metrics": false
+}
