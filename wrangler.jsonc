@@ -6,7 +6,9 @@
   // Public address (bishisystems.com DNS is on Cloudflare); the *.workers.dev link is turned off
   "routes": [{ "pattern": "qr.bishisystems.com", "custom_domain": true }],
   "workers_dev": false,
-  "assets": { "directory": "./" },
+  // TEMPORARY test lock (see site-lock.js). Remove "main" + "binding" + "run_worker_first" and site-lock.js to open the site.
+  "main": "site-lock.js",
+  "assets": { "binding": "ASSETS", "run_worker_first": true, "directory": "./" },
   // DSGVO: no request logging
   "observability": { "enabled": false },
   "send_metrics": false
